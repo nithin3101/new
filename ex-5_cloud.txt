@@ -1,0 +1,104 @@
+EX-5
+
+Task scheduling:
+
+Two vms required.
+
+load balancer: crontab
+
+****************
+
+vm Load balancer:
+
+sudo apt update
+
+nano ~/<filename>.sh
+
+   |
+   -->#!/bin/bash
+
+      echo "hello world$(date)">> ~/task.log
+
+      ctrl +x, y, enter save & exit from the page
+
+  crontab -e  #crontab file will be open.
+
+   |
+    
+   * * * * * /home/ubuntu /<filename>.sti
+
+   ctrl+x, y, enter
+
+chmod +x /home/ubuntu /<filename>-sh --> change to execute mode
+
+
+
+wait for an minute the log file  will be created
+
+cat task-log.
+
+
+---------------------------------------
+EX-4
+
+Required three VMS.
+
+vm load balancer  --> external load balancer.
+Vm 1
+vm 2
+
+VM LB:
+
+sudo apt update
+sudo apt install nginx
+
+cd /etc
+
+cd nginx → files →nginx.conf
+
+sudo apt install gedit
+
+sudo gedit nginx. conf.
+
+under http 
+
+upstream <name> {
+
+	server <Ip addr of vm1>; #vm1
+
+	Server <ip addr of vm2>; #vm2
+
+}
+
+1s
+
+↳ now go to sites-available
+
+cd sites-available
+
+↳ls -> default
+
+sudo gedit default #Takes you to file, In that under location u do
+
+proxy_pass http://<name>; 
+
+proxy_next_upstream error timeout invalid_header http_500 http_502 http_503 http_504;
+
+systemctl restart nginx
+
+systemctl status nginx
+
+
+
+vm1:
+
+sudo apt update
+
+sudo apt install apache2 -y
+
+sudo systemctl status apache2  --> you can see the status
+
+cd /var
+cd www
+cd html 
+    |--> sudo gedit index.html
